@@ -1,6 +1,4 @@
 (function(){
-  const HARDCODED_API_KEY = "AQ.Ab8RN6J690lEMYvnhMx5EGsVykioD5rO3TcqtYS9B2SfIyXd7w";
-
   const LS_KEYS = {
     vaultDate: 'ow_vault_date',
     opened: 'ow_opened_envelopes',
@@ -34,7 +32,6 @@
   }
   function setCache(map){ localStorage.setItem(LS_KEYS.cache, JSON.stringify(map)); }
 
-  function getApiKey(){ return HARDCODED_API_KEY; }
   function getVaultDate(){
     const v = localStorage.getItem(LS_KEYS.vaultDate);
     if(v) return new Date(v);
@@ -139,12 +136,10 @@
       return;
     }
 
-    const key = getApiKey();
-
     readerBody.innerHTML = `<div class="loading"><span class="dot"></span><span class="dot"></span><span class="dot"></span> writing something for you...</div>`;
 
     try{
-      const text = await generateLetter(env.prompt, key);
+      const text = await generateLetter(env.id);
       readerBody.textContent = text;
       cache[env.id] = text;
       setCache(cache);
@@ -168,18 +163,11 @@
     }
   }
 
-  async function generateLetter(prompt, apiKey){
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const body = {
-      systemInstruction: {
-        parts: [{ text: "You are a loving, romantic, emotionally warm partner writing a short handwritten-style letter. Write in first person, addressed to 'you'. No markdown, no headers, just the letter text, plain and heartfelt." }]
-      },
-      contents: [{ role: "user", parts: [{ text: prompt }] }]
-    };
-    const res = await fetch(url, {
+  async function generateLetter(id){
+    const res = await fetch('https://billowing-bush-2984.rheakentmina.workers.dev', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+      body: JSON.stringify({ id })
     });
     if(!res.ok){
       throw new Error(`request failed (${res.status})`);
