@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Open When...</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=La+Belle+Aurore&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <div class="gear" id="settingsBtn" title="Settings">&#9881;</div>
-    <div class="kicker">a small collection, for you</div>
-    <h1>Open When...</h1>
-    <p>Whenever you need me and I'm not there — open one of these instead. Pick whatever fits the moment.</p>
+    <button class="gear" id="settingsBtn" title="Settings">&#9881;&#xFE0E;</button>
+    <div class="kicker">for you, my love</div>
+    <h1>Open when&hellip;</h1>
+    <p>For the times you need me and I&rsquo;m not there. Take the one that fits, and read it slowly.</p>
   </header>
 
   <div class="deck" id="deck"></div>
 
-  <footer>made with a lot of love, one envelope at a time</footer>
+  <footer>sealed by hand, with all of my heart</footer>
 </div>
 
 <!-- Reader Modal -->
@@ -45,15 +45,14 @@
 <div class="overlay" id="settingsOverlay">
   <div class="modal">
     <button class="close" id="settingsClose">&times;</button>
-    <h2>Settings</h2>
+    <h2>Our date</h2>
     <div class="field">
-      <label for="vaultDateInput">Vault unlock date &amp; time</label>
+      <label for="vaultDateInput">When should the last letter open?</label>
       <input id="vaultDateInput" type="datetime-local">
     </div>
     <div class="field-row">
       <button class="primary" id="settingsSave">Save</button>
     </div>
-    <p class="hint">Just set when the vault unlocks — everything else works automatically.</p>
   </div>
 </div>
 
