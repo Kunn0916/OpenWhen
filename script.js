@@ -1,5 +1,5 @@
 (function(){
-  const HARDCODED_API_KEY = "AQ.Ab8RN6JnlyQ9rbjIOK8iCtgATBM_JVMghsapjm75eogcDaIyAQ";
+  const HARDCODED_API_KEY = "AQ.Ab8RN6J690lEMYvnhMx5EGsVykioD5rO3TcqtYS9B2SfIyXd7w";
 
   const LS_KEYS = {
     vaultDate: 'ow_vault_date',
